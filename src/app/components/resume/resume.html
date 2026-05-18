@@ -1,0 +1,31 @@
+<div class="container mt-4 mb-4">
+
+  @if (errorMessage()) {
+    <div class="alert alert-danger text-center">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (resumeData()) {
+    <div class="resume-card row g-0 wrapper flex-nowrap">
+      <app-sidebar [data]="resumeData()" class="col-auto"></app-sidebar>
+      <main class="col right main flex-grow-1">
+        <app-about></app-about>
+        <app-experience [jobs]="resumeData().experience" (toggled)="onSectionToggled('Experience')"></app-experience>
+        <app-skills [skills]="resumeData().skills" (toggled)="onSectionToggled('Skills')"></app-skills>
+        <app-extras [language]="resumeData().languages" [hobbies]="resumeData().hobbies" (toggled)="onSectionToggled('Extras')"></app-extras>
+      </main>
+
+    </div>
+    <div class="d-flex justify-content-end mb-3">
+      <button class="btn btn-danger d-flex align-items-center" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket me-2"></i> Вийти з акаунту
+      </button>
+    </div>
+  } @else if (!errorMessage()) {
+    <div class="text-center mt-5">
+      <div class="spinner-border text-secondary" role="status"></div>
+      <p class="mt-2">Завантаження даних...</p>
+    </div>
+  }
+</div>

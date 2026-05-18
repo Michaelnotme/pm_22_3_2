@@ -1,4 +1,3 @@
-// src/app/services/resume.service.ts
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
@@ -14,12 +13,6 @@ export class ResumeService {
 
   getResumeData(): Observable<any> {
     return this.http.get<any>(this.apiUrl).pipe(
-      catchError(this.handleError)
-    );
-  }
-
-  updateResumeData(data: any): Observable<any> {
-    return this.http.post<any>(this.apiUrl, data).pipe(
       catchError(this.handleError)
     );
   }

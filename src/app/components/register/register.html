@@ -1,0 +1,52 @@
+<div class="container mt-5">
+  <div class="auth-container">
+    <h2 class="text-center mb-4 fw-bold text-uppercase" style="letter-spacing: 1px;">Реєстрація</h2>
+
+    @if (message) {
+      <div class="alert alert-info text-center mb-3">
+        {{ message }}
+      </div>
+    }
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Ім'я користувача</label>
+        <input type="text" class="form-control" formControlName="username">
+
+        @if (registerForm.get('username')?.invalid && registerForm.get('username')?.touched) {
+          <div class="text-danger small mt-1">
+            @if (registerForm.get('username')?.errors?.['required']) { <span>Ім'я обов'язкове.</span> }
+            @if (registerForm.get('username')?.errors?.['minlength']) { <span>Мінімум 3 символи.</span> }
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Email</label>
+        <input type="email" class="form-control" formControlName="email">
+
+        @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+          <div class="text-danger small mt-1">
+            Введіть коректний email.
+          </div>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-bold">Пароль</label>
+        <input type="password" class="form-control" formControlName="password">
+
+        @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+          <div class="text-danger small mt-1">
+            Пароль обов'язковий (мінімум 6 символів).
+          </div>
+        }
+      </div>
+
+      <button class="btn btn-dark w-100 py-2" type="submit" [disabled]="registerForm.invalid">
+        Зареєструватися
+      </button>
+    </form>
+  </div>
+</div>
